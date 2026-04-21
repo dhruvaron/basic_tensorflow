@@ -66,8 +66,6 @@ due to visible overfitting past step 6000.
 
 ## Limitations
 
-Being honest about what this model can't do, because they're interesting:
-
 **Short coherent output.** The model produces 150-300 characters of lyric-like text before quality degrades. This is characteristic of small character-level models on limited data — there isn't enough capacity/data to maintain long-range consistency during autoregressive generation.
 
 **Overfitting dynamics.** The model reached minimum val loss at step ~6000 and began memorizing training patterns beyond that. The corpus (4.3M chars) is undersized for a 14M-parameter model; the standard heuristic of 20× more tokens than parameters would suggest needing ~300M characters.
@@ -75,9 +73,7 @@ Being honest about what this model can't do, because they're interesting:
 **Distributional brittleness.** Once generation drifts slightly off the
 training distribution, it cannot recover. This manifests as sudden collapse into repeated character fragments.
 
-These aren't bugs; they're the expected behavior of tiny from-scratch language
-models. Fixing them would require significantly more data, a larger model
-(with proportionally more data), or a pretrained model as a starting point.
+These aren't bugs; they're the expected behavior of tiny from-scratch language models. Fixing them would require significantly more data, a larger model (with proportionally more data), or a pretrained model as a starting point.
 
 ## Reproducing this
 
@@ -103,6 +99,8 @@ python src/generate.py           # generate lyrics
 ```
 
 ## Project structure
+
+```
 .
 ├── data/
 │   ├── raw/                 # scraped lyrics, organized by artist (gitignored)
@@ -123,6 +121,7 @@ python src/generate.py           # generate lyrics
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+```
 
 ## Design decisions worth noting
 
