@@ -1,0 +1,9 @@
+{
+  "vocab_size": 60,
+  "total_tokens": 4309433,
+  "train_tokens": 3447546,
+  "val_tokens": 430943,
+  "test_tokens": 430944,
+  "dtype": "uint8",
+  "corpus_file": "data/corpus.txt"
+}

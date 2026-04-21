@@ -20,3 +20,19 @@ models/
 
 # macOS
 .DS_Store
+
+#private variables
+.env
+
+#scraped lyrics
+data/raw/
+data/cleaned/
+data/corpus.txt
+data/scraping_log.txt
+data/*.npy
+
+# Model checkpoints (too large for Git; back up separately if needed)
+data/checkpoints/
+data/checkpoints_small/
+data/training_log.txt
+data/training_log_small.txt
